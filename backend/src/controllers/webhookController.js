@@ -101,23 +101,8 @@ const webhookController = {
    * URL: POST /api/webhooks/stripe
    */
   async stripeWebhook(req, res) {
-    const signature = req.headers['stripe-signature'];
-
-    if (!signature) {
-      return res.status(401).json({ error: 'Missing stripe-signature header' });
-    }
-
-    // Validação da assinatura digital do Stripe
-    // const event = stripe.webhooks.constructEvent(
-    //   req.body,
-    //   signature,
-    //   process.env.STRIPE_WEBHOOK_SECRET
-    // );
-
-    // Por enquanto, solo registrar el evento
-    logger.info({ stripeType: req.body?.type }, '[Stripe Webhook] Evento recebido');
-
-    return res.status(200).json({ received: true });
+    logger.warn('[Stripe Webhook] Integração não configurada; evento não processado');
+    return res.status(501).json({ error: 'Stripe webhook is not configured' });
   },
 
   /**

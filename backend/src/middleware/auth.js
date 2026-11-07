@@ -52,6 +52,13 @@ const authenticateToken = async (req, res, next) => {
       });
     }
 
+    if (onlineSession.userId !== user.id || onlineSession.tenantId !== user.tenantId) {
+      return res.status(401).json({
+        message: 'Sessão incompatível com o usuário autenticado',
+        code: 'SESSION_MISMATCH'
+      });
+    }
+
     if (!user.active) {
       return res.status(403).json({
         message: 'Conta desativada',
