@@ -47,8 +47,8 @@ Sistema SaaS multi-tenant para gestão empresarial, com módulos de Dashboard, C
 ### 1. Clone o repositório
 
 ```bash
-git clone <seu-repositorio>
-cd PROJETOS/ROTINA
+git clone https://github.com/LucasdoCondo/ROTINA.git
+cd ROTINA
 ```
 
 ### 2. Configure o Backend
