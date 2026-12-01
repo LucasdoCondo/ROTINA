@@ -7,14 +7,24 @@
     "backend",
     "frontend"
   ],
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
   "scripts": {
-    "build": "cd frontend && npm install && npm run build",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "dev:backend": "cd backend && npm run dev",
-    "dev:frontend": "cd frontend && npm start",
-    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install"
+    "build": "pnpm --filter backend build && pnpm --filter frontend build",
+    "dev": "concurrently \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "install:all": "pnpm install",
+    "lint": "pnpm --filter backend lint && pnpm --filter frontend lint",
+    "test": "pnpm --filter backend test && pnpm --filter frontend test",
+    "typecheck": "pnpm --filter backend typecheck && pnpm --filter frontend typecheck",
+    "audit": "pnpm audit --prod",
+    "outdated": "pnpm outdated"
   },
   "devDependencies": {
     "concurrently": "^8.2.0"
-  }
+  },
+  "packageManager": "pnpm@12.18.0"
 }

@@ -108,3 +108,6 @@ coverage/
 node_modules
 .vercel
 .env*
+
+# Generated analysis files
+repomix-output.xml
