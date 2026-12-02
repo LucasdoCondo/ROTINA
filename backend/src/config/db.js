@@ -21,7 +21,7 @@ pool.on('error', (err) => {
 const connectDB = async () => {
   try {
     const client = await pool.connect();
-    console.log('✅ Conectado ao banco de dados PostgreSQL');
+    logger.info('✅ Conectado ao banco de dados PostgreSQL');
     client.release();
   } catch (error) {
     console.error('❌ Erro ao conectar ao banco de dados:', error.message);
@@ -33,7 +33,7 @@ const query = async (text, params) => {
   const start = Date.now();
   const result = await pool.query(text, params);
   const duration = Date.now() - start;
-  console.log('Query executada em %dms: %s', duration, text);
+  logger.info('Query executada em %dms: %s', duration, text);
   return result;
 };
 
@@ -42,3 +42,4 @@ module.exports = {
   connectDB,
   query,
 };
+

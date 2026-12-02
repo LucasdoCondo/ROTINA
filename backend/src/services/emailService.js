@@ -72,7 +72,7 @@ const emailService = {
         return { success: false, error };
       }
 
-      console.log(`[Email] ✅ Boas-vindas enviada para ${user.email}`);
+      logger.info(`[Email] ✅ Boas-vindas enviada para ${user.email}`);
       return { success: true, data };
     } catch (err) {
       console.error('[Email] Falha ao enviar boas-vindas:', err);
@@ -116,7 +116,7 @@ const emailService = {
         return { success: false, error };
       }
 
-      console.log(`[Email] ✅ Reset de senha enviado para ${user.email}`);
+      logger.info(`[Email] ✅ Reset de senha enviado para ${user.email}`);
       return { success: true, data };
     } catch (err) {
       console.error('[Email] Falha ao enviar reset de senha:', err);
@@ -163,7 +163,7 @@ const emailService = {
         return { success: false, error };
       }
 
-      console.log(`[Email] ✅ Convite enviado para ${inviteeEmail}`);
+      logger.info(`[Email] ✅ Convite enviado para ${inviteeEmail}`);
       return { success: true, data };
     } catch (err) {
       console.error('[Email] Falha ao enviar convite:', err);
@@ -211,7 +211,7 @@ const emailService = {
         return { success: false, error };
       }
 
-      console.log(`[Email] ✅ Alerta de falha enviado para ${tenant.email}`);
+      logger.info(`[Email] ✅ Alerta de falha enviado para ${tenant.email}`);
       return { success: true, data };
     } catch (err) {
       console.error('[Email] Falha ao enviar alerta de falha:', err);
@@ -263,7 +263,7 @@ const emailService = {
         return { success: false, error };
       }
 
-      console.log(`[Email] ✅ Fatura enviada para ${tenant.email}`);
+      logger.info(`[Email] ✅ Fatura enviada para ${tenant.email}`);
       return { success: true, data };
     } catch (err) {
       console.error('[Email] Falha ao enviar fatura:', err);
@@ -298,7 +298,7 @@ const emailService = {
         return { success: false, error };
       }
 
-      console.log(`[Email] ✅ E-mail enviado para ${to}`);
+      logger.info(`[Email] ✅ E-mail enviado para ${to}`);
       return { success: true, data };
     } catch (err) {
       console.error('[Email] Falha ao enviar e-mail:', err);
@@ -342,7 +342,7 @@ const emailService = {
         return { success: false, error };
       }
 
-      console.log(`[Email] ✅ E-mail de teste enviado para ${email}`);
+      logger.info(`[Email] ✅ E-mail de teste enviado para ${email}`);
       return { success: true, data };
     } catch (err) {
       console.error('[Email] Falha ao enviar e-mail de teste:', err);
@@ -352,3 +352,4 @@ const emailService = {
 };
 
 module.exports = emailService;
+

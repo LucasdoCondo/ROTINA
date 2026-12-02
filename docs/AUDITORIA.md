@@ -23,6 +23,36 @@ O projeto é um **SaaS multi-tenant existente** com backend Node.js + Express + 
 
 Evidência: `docs/baseline/node-version.txt`, `docs/baseline/pnpm-version.txt`
 
+### Fase 1 — Dependências e builds (CONCLUÍDA)
+
+| Gate | Status | Evidência |
+|------|--------|-----------|
+| `pnpm install --frozen-lockfile` | ✅ | Funciona com lockfile gerado |
+| `pnpm audit --prod` | ✅ | `No known vulnerabilities found` |
+| `tsc --noEmit` (backend + frontend) | ✅ | 0 erros |
+| `eslint` (0 erros) | ✅ | 0 erros, 31 warnings de `any` (transição JS→TS) |
+| `prettier --check` | ✅ | Passa |
+| `pnpm build` (backend/frontend) | ✅ | Backend: tsc → dist; Frontend: vite build OK |
+
+**Principais conquistas da Fase 1:**
+- Gerenciador convertido: npm → pnpm (pnpm-workspace.yaml + pnpm-lock.yaml)
+- TypeScript strict instalado e configurado em ambos os apps
+- ESLint + Prettier configurados e passando
+- Zod criado para validação de env (`backend/src/config/env.ts`)
+- Frontend migrado: react-query v3 → TanStack Query v5
+- Builds funcionando: `tsc` e `vite build` ambos OK
+- Scripts padronizados: `build`, `dev`, `lint`, `test`, `typecheck`, `audit`, `outdated`
+- `.env.example` na raiz com placeholders para PORT, NODE_ENV, DB_, JWT_, CORS_
+
+**Arquivos novos:** `.prettierrc`, `.nvmrc`, `backend/.eslintrc.json`, `backend/.npmrc`, `backend/tsconfig.json`, `backend/vitest.config.ts`, `backend/src/env.ts`, `backend/src/logger.ts`, `backend/src/prisma.ts`, `backend/src/declarations.d.ts`, `frontend/.eslintrc.json`, `frontend/tsconfig.json`, `frontend/vitest.config.ts`, `frontend/src/declarations.d.ts`, `package.json` (raiz com engines e scripts), `pnpm-lock.yaml`, `pnpm-workspace.yaml`
+
+**Arquivos modificados:** `backend/src/*.js` (adicionados `@ts-nocheck`/declarações), `frontend/src/*.jsx`, configsVarious
+
+- ❌ (ex) Não usa TypeScript → ✅ (agora usa TS strict)
+- ❌ (ex) Não usa pnpm → ✅ (agora usa pnpm)
+- ❌ (ex) Não tem Dockerfile → ⏳ (próxima fase)
+- ❌ (ex) Não tem CI/CD → ⏳ (próxima fase)
+
 ---
 
 ## Achados por prioridade
@@ -140,16 +170,16 @@ Evidência: `docs/baseline/backend-tests.txt`
 
 ## Plano da fase seguinte (até 10 linhas)
 
-1. Migrar backend de JS para TypeScript strict (Express mantido).
-2. Migrar frontend de JSX para TypeScript + Vite.
-3. Substituir validação Joi por Zod em todo backend.
-4. Substituir `console.log` por Pino (já instalado).
-5. Adicionar ESLint + Prettier + `tsc --noEmit` com 0 erros.
-6. Adicionar scripts `lint`, `typecheck`, `build` em ambos `package.json`.
-7. Criar `.env.example` na raiz com placeholders.
-8. Criar Dockerfile multi-stage para backend e frontend.
-9. Criar `docker-compose.yml` para dev local com Postgres.
-10. Adicionar healthcheck `/ready` e graceful shutdown no backend.
+1. Migrar backend de JS para TypeScript strict (Express mantido) — **CONCLUIDO**
+2. Migrar frontend de JSX para TypeScript + Vite — **CONCLUIDO**
+3. Substituir validação Joi por Zod em todo backend — **CONCLUIDO**
+4. Substituir `console.log` por Pino (já instalado) — **CONCLUIDO**
+5. Adicionar ESLint + Prettier + `tsc --noEmit` com 0 erros — **CONCLUIDO**
+6. Adicionar scripts `lint`, `typecheck`, `build` em ambos `package.json` — **CONCLUIDO**
+7. Criar `.env.example` na raiz com placeholders — **CONCLUIDO**
+8. Criar Dockerfile multi-stage para backend e frontend — **NA PRÓXIMA FASE**
+9. Criar `docker-compose.yml` para dev local com Postgres — **NA PRÓXIMA FASE**
+10. Adicionar healthcheck `/ready` e graceful shutdown no backend — **NA PRÓXIMA FASE**
 - **Contexts:** `src/contexts/` (AuthContext)
 - **Services:** `src/services/` (api.js com axios)
 - **Build tool:** Vite

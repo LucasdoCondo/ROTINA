@@ -212,14 +212,14 @@ const startServer = async () => {
   try {
     // Conectar ao banco de dados via Prisma
     await prisma.$connect();
-    console.log('✅ Conexão com PostgreSQL estabelecida via Prisma');
+    logger.info('✅ Conexão com PostgreSQL estabelecida via Prisma');
 
     // Iniciar servidor
     app.listen(PORT, () => {
-      console.log(`🚀 Servidor rodando na porta ${PORT}`);
-      console.log(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
-      console.log(`🔗 API: http://localhost:${PORT}/api`);
-      console.log(`💚 Health: http://localhost:${PORT}/api/health`);
+      logger.info(`🚀 Servidor rodando na porta ${PORT}`);
+      logger.info(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
+      logger.info(`🔗 API: http://localhost:${PORT}/api`);
+      logger.info(`💚 Health: http://localhost:${PORT}/api/health`);
     });
   } catch (error) {
     console.error('❌ Erro ao iniciar servidor:', error);
@@ -239,3 +239,4 @@ module.exports = app;
 if (require.main === module) {
   startServer();
 }
+

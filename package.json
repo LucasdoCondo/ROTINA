@@ -25,7 +25,8 @@
   },
   "devDependencies": {
     "concurrently": "^8.2.0",
-    "eslint-config-prettier": "^10.1.9"
+    "eslint-config-prettier": "^10.1.9",
+    "jest": "^30.5.2"
   },
   "packageManager": "pnpm@12.18.0"
 }
