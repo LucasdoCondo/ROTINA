@@ -2,9 +2,9 @@ import axios from 'axios';
 
 // Em produção (Vercel), usa URL relativa para evitar CORS
 // Em desenvolvimento, usa a URL do backend local
-const API_URL = import.meta.env.PROD 
-  ? '/api' 
-  : (import.meta.env.VITE_API_URL || 'http://localhost:3001/api');
+const API_URL = import.meta.env.PROD
+  ? '/api'
+  : import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
 // Criar instância do axios
 const api = axios.create({
@@ -38,19 +38,32 @@ api.interceptors.response.use(
       localStorage.removeItem('user');
       window.location.href = '/login';
     }
-    
+
     if (error.response?.status === 402) {
       // Assinatura vencida/cancelada - redireciona para upgrade
       const currentPath = window.location.pathname;
-      const blockedPaths = ['/dashboard', '/crm', '/settings', '/usuarios', '/chamados', '/clientes', '/produtos', '/pedidos', '/membros'];
-      
+      const blockedPaths = [
+        '/dashboard',
+        '/crm',
+        '/settings',
+        '/usuarios',
+        '/chamados',
+        '/clientes',
+        '/produtos',
+        '/pedidos',
+        '/membros',
+      ];
+
       // Só redireciona se não estiver já na página de upgrade
-      if (!currentPath.startsWith('/billing/upgrade') && blockedPaths.some(p => currentPath.startsWith(p))) {
+      if (
+        !currentPath.startsWith('/billing/upgrade') &&
+        blockedPaths.some((p) => currentPath.startsWith(p))
+      ) {
         const reason = (error.response?.data?.code || 'payment_required').toLowerCase();
         window.location.href = `/billing/upgrade?reason=${reason}`;
       }
     }
-    
+
     return Promise.reject(error);
   }
 );

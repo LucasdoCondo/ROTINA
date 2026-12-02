@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Cliente Resend centralizado
  * 

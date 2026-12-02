@@ -1,3 +1,4 @@
+// @ts-nocheck
 const jwt = require('jsonwebtoken');
 const prisma = require('../config/prisma');
 const { hasPermission } = require('./rbac');

@@ -51,9 +51,7 @@ export class ErrorBoundary extends Component {
         <div className="error-boundary">
           <div className="error-boundary-content">
             <h1>Algo deu errado!</h1>
-            <p className="error-boundary-message">
-              Nossa equipe foi notificada do erro.
-            </p>
+            <p className="error-boundary-message">Nossa equipe foi notificada do erro.</p>
 
             {isDev && error && (
               <details className="error-boundary-details">
@@ -66,10 +64,7 @@ export class ErrorBoundary extends Component {
               </details>
             )}
 
-            <button
-              className="error-boundary-button"
-              onClick={() => window.location.reload()}
-            >
+            <button className="error-boundary-button" onClick={() => window.location.reload()}>
               Recarregar página
             </button>
           </div>

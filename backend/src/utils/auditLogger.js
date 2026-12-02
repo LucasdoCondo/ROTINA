@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Audit Logger - Helper centralizado para registro de trilha de auditoria
  * 

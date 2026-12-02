@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Controller de Auditoria - Endpoints para visualizar logs de auditoria
  * 

@@ -15,7 +15,7 @@ export const Login = () => {
     setLoading(true);
 
     const result = await login(email, senha);
-    
+
     if (result.success) {
       navigate('/');
     }

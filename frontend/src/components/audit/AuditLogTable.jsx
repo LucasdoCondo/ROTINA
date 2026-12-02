@@ -62,15 +62,11 @@ export function AuditLogTable({ logs }) {
                 return (
                   <tr key={log.id}>
                     <td>
-                      <span className={`alt-badge ${config.className}`}>
-                        {config.label}
-                      </span>
+                      <span className={`alt-badge ${config.className}`}>{config.label}</span>
                     </td>
                     <td className="alt-entity-cell">
                       <span className="alt-entity-name">{log.entity}</span>
-                      {log.entityId && (
-                        <span className="alt-entity-id">ID: {log.entityId}</span>
-                      )}
+                      {log.entityId && <span className="alt-entity-id">ID: {log.entityId}</span>}
                     </td>
                     <td>
                       <span className="alt-user-cell">
@@ -103,10 +99,7 @@ export function AuditLogTable({ logs }) {
           <div className="alt-modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="alt-modal-header">
               <h2>Detalhes da Alteração — {selectedLog.entity}</h2>
-              <button
-                className="alt-modal-close"
-                onClick={() => setSelectedLog(null)}
-              >
+              <button className="alt-modal-close" onClick={() => setSelectedLog(null)}>
                 <X size={20} />
               </button>
             </div>
@@ -131,10 +124,7 @@ export function AuditLogTable({ logs }) {
               </div>
 
               {/* Renderização do Diff */}
-              <DiffViewer
-                oldValues={selectedLog.oldValues}
-                newValues={selectedLog.newValues}
-              />
+              <DiffViewer oldValues={selectedLog.oldValues} newValues={selectedLog.newValues} />
             </div>
           </div>
         </div>

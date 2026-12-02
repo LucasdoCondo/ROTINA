@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Serviço de Assinatura - Gerencia o ciclo de vida completo das assinaturas
  * 

@@ -130,7 +130,13 @@ export function AceitarConvite() {
         <div className="invite-footer">
           <p>
             Já tem uma conta?{' '}
-            <a href="/login" onClick={(e) => { e.preventDefault(); navigate('/login'); }}>
+            <a
+              href="/login"
+              onClick={(e) => {
+                e.preventDefault();
+                navigate('/login');
+              }}
+            >
               Fazer login
             </a>
           </p>

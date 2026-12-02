@@ -160,9 +160,7 @@ export const Auditoria = () => {
             <History size={28} />
             Trilha de Auditoria
           </h1>
-          <p className="auditoria-subtitle">
-            Registro de todas as ações realizadas no sistema
-          </p>
+          <p className="auditoria-subtitle">Registro de todas as ações realizadas no sistema</p>
         </div>
         {isAdmin && (
           <button
@@ -334,7 +332,8 @@ export const Auditoria = () => {
             {/* Paginação */}
             <div className="paginacao">
               <span className="paginacao-info">
-                Página {pagination.page} de {pagination.totalPages || 1} • {pagination.total} registros
+                Página {pagination.page} de {pagination.totalPages || 1} • {pagination.total}{' '}
+                registros
               </span>
               <div className="paginacao-controls">
                 <button
@@ -424,8 +423,8 @@ export const Auditoria = () => {
               <div className="retention-warning">
                 <AlertTriangle size={32} />
                 <p>
-                  Esta operação irá <strong>remover permanentemente</strong> todos os logs
-                  de auditoria com mais de {retentionDays} dias.
+                  Esta operação irá <strong>remover permanentemente</strong> todos os logs de
+                  auditoria com mais de {retentionDays} dias.
                 </p>
                 <p className="retention-note">
                   Recomendamos exportar ou arquivar os logs antes de removê-los.
@@ -449,11 +448,7 @@ export const Auditoria = () => {
                 >
                   Cancelar
                 </button>
-                <button
-                  className="btn-confirm-purge"
-                  onClick={handlePurge}
-                  disabled={purging}
-                >
+                <button className="btn-confirm-purge" onClick={handlePurge} disabled={purging}>
                   {purging ? 'Removendo...' : 'Confirmar Remoção'}
                 </button>
               </div>

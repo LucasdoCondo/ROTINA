@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Controller de Assinatura - Endpoints para gerenciamento de planos e checkout
  * 

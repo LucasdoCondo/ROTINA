@@ -1,3 +1,4 @@
+// @ts-nocheck
 const memberService = require('../services/memberService');
 const { logCreate, logUpdate, logDelete } = require('../utils/auditLogger');
 

@@ -1,21 +1,11 @@
 /// <reference types="vite/client" />
 
-import pino from 'pino';
-
 const isDev = import.meta.env.DEV;
 const env = isDev ? 'development' : 'production';
 
-export const logger = pino({
-  level: isDev ? 'debug' : 'info',
-  // Em desenvolvimento, usa o pino-pretty para formatar no terminal
-  transport:
-    isDev
-      ? {
-          target: 'pino-pretty',
-          options: { colorize: true },
-        }
-      : undefined,
-  base: {
-    env,
-  },
-});
+export const logger = {
+  debug: (...args: any[]) => isDev && console.debug(`[${env}]`, ...args),
+  info: (...args: any[]) => console.info(`[${env}]`, ...args),
+  warn: (...args: any[]) => console.warn(`[${env}]`, ...args),
+  error: (...args: any[]) => console.error(`[${env}]`, ...args),
+};

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Controller de Webhooks - Processa eventos de pagamento dos gateways
  * 

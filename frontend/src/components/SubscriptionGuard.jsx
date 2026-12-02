@@ -6,12 +6,12 @@ import { assinaturaService } from '../services/api';
  * SubscriptionGuard - Bloqueia o acesso a rotas protegidas quando
  * a assinatura do tenant está vencida (PAST_DUE), cancelada (CANCELED)
  * ou incompleta (INCOMPLETE).
- * 
+ *
  * Funciona como um middleware no lado do cliente (React):
  * 1. Verifica o status da assinatura via API
  * 2. Se estiver ACTIVE → libera o acesso
  * 3. Se estiver PAST_DUE/CANCELED/INCOMPLETE → redireciona para /billing/upgrade
- * 
+ *
  * Isso NÃO substitui a validação no backend (middleware validateSubscription),
  * que é a verdadeira barreira de segurança.
  */
@@ -34,7 +34,7 @@ export function SubscriptionGuard({ children, fallback }) {
       try {
         // Verificar status da assinatura via API
         const response = await assinaturaService.status();
-        
+
         if (cancelled) return;
 
         const { hasAccess, status, message, invoiceUrl, daysRemaining } = response.data;
@@ -44,17 +44,19 @@ export function SubscriptionGuard({ children, fallback }) {
           status,
           message,
           invoiceUrl,
-          daysRemaining
+          daysRemaining,
         });
 
         console.log(`[SubscriptionGuard] Status: ${status}, Acesso: ${hasAccess}`);
-
       } catch (err) {
         if (cancelled) return;
-        
+
         // Se der erro na verificação, permitir acesso temporário
         // para não bloquear o usuário indevidamente
-        console.warn('[SubscriptionGuard] Erro ao verificar assinatura, permitindo acesso:', err.message);
+        console.warn(
+          '[SubscriptionGuard] Erro ao verificar assinatura, permitindo acesso:',
+          err.message
+        );
         setSubscriptionStatus({ hasAccess: true, status: 'UNKNOWN' });
         setError(err.message);
       } finally {
@@ -75,11 +77,13 @@ export function SubscriptionGuard({ children, fallback }) {
 
   // Enquanto carrega
   if (authLoading || checking) {
-    return fallback || (
-      <div className="subscription-loading">
-        <div className="spinner" />
-        <p>Verificando acesso...</p>
-      </div>
+    return (
+      fallback || (
+        <div className="subscription-loading">
+          <div className="spinner" />
+          <p>Verificando acesso...</p>
+        </div>
+      )
     );
   }
 

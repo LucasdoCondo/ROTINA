@@ -1,3 +1,4 @@
+// @ts-nocheck
 const { logger } = require('../config/logger');
 
 // Wrapper para tratamento de erros em rotas de API

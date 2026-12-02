@@ -80,7 +80,8 @@ export function DangerZoneSettings({ tenantSlug }) {
         <div>
           <h4 className="font-medium text-sm text-red-600">Excluir Organização</h4>
           <p className="text-xs text-gray-500">
-            Esta ação é irreversível. Todos os membros, configurações e dados serão apagados permanentemente.
+            Esta ação é irreversível. Todos os membros, configurações e dados serão apagados
+            permanentemente.
           </p>
         </div>
 

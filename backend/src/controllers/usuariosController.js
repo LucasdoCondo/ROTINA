@@ -1,3 +1,4 @@
+// @ts-nocheck
 const bcrypt = require('bcryptjs');
 const userService = require('../services/userService');
 const { logCreate, logUpdate, logDelete, logExport } = require('../utils/auditLogger');

@@ -119,7 +119,9 @@ export function BillingUpgrade() {
           Math.ceil((POLL_INTERVAL_MS * MAX_POLL_ATTEMPTS - (Date.now() - pollStart)) / 60000),
           0
         );
-        setPollMessage(`Aguardando confirmação do pagamento... (${remainingMinutes} min restantes)`);
+        setPollMessage(
+          `Aguardando confirmação do pagamento... (${remainingMinutes} min restantes)`
+        );
       } catch (err) {
         setPollMessage('Verificando estado do pagamento...');
       }
@@ -199,8 +201,8 @@ export function BillingUpgrade() {
           <div className="billing-pending-invoice">
             <h3>Fatura pendente</h3>
             <p>
-              Você tem uma fatura pendente. Pague através do link abaixo ou
-              escolha um novo plano para reativar:
+              Você tem uma fatura pendente. Pague através do link abaixo ou escolha um novo plano
+              para reativar:
             </p>
             <a
               href={assinaturaAtual.subscription.lastInvoiceUrl}
@@ -301,7 +303,9 @@ export function BillingUpgrade() {
 
             {checkoutInfo.pixQrCode && (
               <div className="billing-pix-block">
-                <p><strong>Escaneie o QR code com seu banco:</strong></p>
+                <p>
+                  <strong>Escaneie o QR code com seu banco:</strong>
+                </p>
                 <img src={checkoutInfo.pixQrCode} alt="QR PIX" className="billing-pix-qr" />
                 {checkoutInfo.pixKey && (
                   <div className="billing-pix-key">
@@ -314,8 +318,15 @@ export function BillingUpgrade() {
 
             {checkoutInfo.bankSlipUrl && (
               <div className="billing-boleto-block">
-                <p><strong>Boleto generado:</strong></p>
-                <a href={checkoutInfo.bankSlipUrl} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                <p>
+                  <strong>Boleto generado:</strong>
+                </p>
+                <a
+                  href={checkoutInfo.bankSlipUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-secondary"
+                >
                   📄 Descargar Boleto
                 </a>
               </div>
@@ -323,8 +334,15 @@ export function BillingUpgrade() {
 
             {checkoutInfo.invoiceUrl && (
               <div className="billing-invoice-block">
-                <p><strong>Link de pagamento seguro (Asaas):</strong></p>
-                <a href={checkoutInfo.invoiceUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+                <p>
+                  <strong>Link de pagamento seguro (Asaas):</strong>
+                </p>
+                <a
+                  href={checkoutInfo.invoiceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
                   💳 Ir al Pagamento
                 </a>
               </div>
@@ -337,8 +355,8 @@ export function BillingUpgrade() {
                 <p>{pollMessage || 'Aguardando confirmação do pagamento...'}</p>
                 <p className="billing-polling-hint">
                   <small>
-                    O pagamento é confirmado automáticamente pelo webhook.
-                    Esta página se atualizará sola cuando el banco confirme.
+                    O pagamento é confirmado automáticamente pelo webhook. Esta página se atualizará
+                    sola cuando el banco confirme.
                   </small>
                 </p>
               </div>
@@ -364,13 +382,15 @@ function getBlockInfo(reason) {
   const info = {
     payment_required: {
       title: '🔒 Acesso Bloqueado',
-      subtitle: 'Sua assinatura está pendente de pagamento. Regularize para continuar usando o sistema.',
+      subtitle:
+        'Sua assinatura está pendente de pagamento. Regularize para continuar usando o sistema.',
       icon: '🔒',
       iconClass: 'icon-blocked',
     },
     past_due: {
       title: '⚠️ Pagamento Vencido',
-      subtitle: 'Sua fatura está vencida. Acesse o link abaixo para pagar e reativar seu acesso imediatamente.',
+      subtitle:
+        'Sua fatura está vencida. Acesse o link abaixo para pagar e reativar seu acesso imediatamente.',
       icon: '⚠️',
       iconClass: 'icon-warning',
     },
@@ -382,7 +402,8 @@ function getBlockInfo(reason) {
     },
     incomplete: {
       title: '⏳ Pagamento Pendente',
-      subtitle: 'Seu pagamento ainda não foi confirmado. Finalize o pagamento ou escolha outro plano.',
+      subtitle:
+        'Seu pagamento ainda não foi confirmado. Finalize o pagamento ou escolha outro plano.',
       icon: '⏳',
       iconClass: 'icon-pending',
     },

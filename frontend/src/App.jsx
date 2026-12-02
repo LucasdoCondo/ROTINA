@@ -49,9 +49,7 @@ const PublicRoute = ({ children }) => {
 const SubscriptionRequired = ({ children }) => {
   return (
     <ProtectedRoute>
-      <SubscriptionGuard>
-        {children}
-      </SubscriptionGuard>
+      <SubscriptionGuard>{children}</SubscriptionGuard>
     </ProtectedRoute>
   );
 };
@@ -60,66 +58,66 @@ function AppRoutes() {
   return (
     <ErrorBoundary>
       <Routes>
-      {/* ═══════════════════════════════════════════════
+        {/* ═══════════════════════════════════════════════
           Rotas Públicas (sem autenticação)
           ═══════════════════════════════════════════════ */}
-      <Route
-        path="/login"
-        element={
-          <PublicRoute>
-            <Login />
-          </PublicRoute>
-        }
-      />
-      <Route
-        path="/registrar"
-        element={
-          <PublicRoute>
-            <Registrar />
-          </PublicRoute>
-        }
-      />
-      <Route path="/terms" element={<Terms />} />
-      <Route path="/privacy" element={<Privacy />} />
-      <Route path="/aceitar-convite" element={<AceitarConvite />} />
-      <Route path="/verificar-email" element={<VerificarEmail />} />
+        <Route
+          path="/login"
+          element={
+            <PublicRoute>
+              <Login />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/registrar"
+          element={
+            <PublicRoute>
+              <Registrar />
+            </PublicRoute>
+          }
+        />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/aceitar-convite" element={<AceitarConvite />} />
+        <Route path="/verificar-email" element={<VerificarEmail />} />
 
-      {/* ═══════════════════════════════════════════════
+        {/* ═══════════════════════════════════════════════
           Rota de Upgrade / Cobrança
           Acessível com autenticação, mas SEM SubscriptionGuard
           (para permitir que usuários inadimplentes paguem)
           ═══════════════════════════════════════════════ */}
-      <Route
-        path="/billing/upgrade"
-        element={
-          <ProtectedRoute>
-            <BillingUpgrade />
-          </ProtectedRoute>
-        }
-      />
+        <Route
+          path="/billing/upgrade"
+          element={
+            <ProtectedRoute>
+              <BillingUpgrade />
+            </ProtectedRoute>
+          }
+        />
 
-      {/* ═══════════════════════════════════════════════
+        {/* ═══════════════════════════════════════════════
           Rotas Protegidas (autenticação + assinatura ativa)
           ═══════════════════════════════════════════════ */}
-      <Route
-        path="/"
-        element={
-          <SubscriptionRequired>
-            <MainLayout />
-          </SubscriptionRequired>
-        }
-      >
-        <Route index element={<Dashboard />} />
-        <Route path="auditoria" element={<Auditoria />} />
-        <Route path="auditoria/demo" element={<AuditoriaDemo />} />
-        {/* Rotas dos módulos serão adicionadas aqui */}
-      </Route>
+        <Route
+          path="/"
+          element={
+            <SubscriptionRequired>
+              <MainLayout />
+            </SubscriptionRequired>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="auditoria" element={<Auditoria />} />
+          <Route path="auditoria/demo" element={<AuditoriaDemo />} />
+          {/* Rotas dos módulos serão adicionadas aqui */}
+        </Route>
 
-      {/* ═══════════════════════════════════════════════
+        {/* ═══════════════════════════════════════════════
           Rota fallback
           ═══════════════════════════════════════════════ */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </ErrorBoundary>
   );
 }

@@ -2,14 +2,7 @@ import { useState, useEffect } from 'react';
 import api, { dashboardService } from '../services/api';
 import { useAuth } from '../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import {
-  Users,
-  Ticket,
-  UserCheck,
-  ShoppingCart,
-  TrendingUp,
-  Clock,
-} from 'lucide-react';
+import { Users, Ticket, UserCheck, ShoppingCart, TrendingUp, Clock } from 'lucide-react';
 import {
   LineChart,
   Line,
@@ -122,7 +115,11 @@ export const Dashboard = () => {
           >
             + Novo Chamado
           </button>
-          <button className="export-btn" onClick={exportarMeusDados} title="Exportar meus dados (LGPD)">
+          <button
+            className="export-btn"
+            onClick={exportarMeusDados}
+            title="Exportar meus dados (LGPD)"
+          >
             <Download size={18} />
             Exportar Meus Dados
           </button>
@@ -133,7 +130,10 @@ export const Dashboard = () => {
       <div className="stats-grid">
         {statsCards.map((stat, index) => (
           <div key={index} className="stat-card" style={{ borderTop: `4px solid ${stat.color}` }}>
-            <div className="stat-icon" style={{ backgroundColor: `${stat.color}20`, color: stat.color }}>
+            <div
+              className="stat-icon"
+              style={{ backgroundColor: `${stat.color}20`, color: stat.color }}
+            >
               <stat.icon size={24} />
             </div>
             <div className="stat-content">

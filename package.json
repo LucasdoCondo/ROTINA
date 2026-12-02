@@ -24,7 +24,8 @@
     "outdated": "pnpm outdated"
   },
   "devDependencies": {
-    "concurrently": "^8.2.0"
+    "concurrently": "^8.2.0",
+    "eslint-config-prettier": "^10.1.9"
   },
   "packageManager": "pnpm@12.18.0"
 }

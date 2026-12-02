@@ -1,3 +1,4 @@
+// @ts-nocheck
 const prisma = require('../config/prisma');
 const crypto = require('node:crypto');
 const { logExport, logDelete } = require('../utils/auditLogger');

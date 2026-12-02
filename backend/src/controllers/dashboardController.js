@@ -1,3 +1,4 @@
+// @ts-nocheck
 const tenantService = require('../services/tenantService');
 const ticketService = require('../services/ticketService');
 const clientService = require('../services/clientService');

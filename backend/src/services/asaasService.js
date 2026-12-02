@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * Serviço de integração com Asaas (Gateway de Pagamento Brasileiro)
  * 

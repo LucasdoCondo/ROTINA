@@ -145,7 +145,9 @@ export const Registrar = () => {
                 required
                 className={fieldErrors.nomeEmpresa ? 'input-error' : ''}
               />
-              {fieldErrors.nomeEmpresa && <span className="field-error">{fieldErrors.nomeEmpresa}</span>}
+              {fieldErrors.nomeEmpresa && (
+                <span className="field-error">{fieldErrors.nomeEmpresa}</span>
+              )}
             </div>
 
             <div className="form-row">
@@ -165,18 +167,12 @@ export const Registrar = () => {
 
               <div className="form-group">
                 <label htmlFor="plano">Plano</label>
-                <select
-                  id="plano"
-                  name="plano"
-                  value={formData.plano}
-                  onChange={handleChange}
-                >
+                <select id="plano" name="plano" value={formData.plano} onChange={handleChange}>
                   <option value="basic">Básico</option>
                   <option value="premium">Premium</option>
                   <option value="enterprise">Enterprise</option>
                 </select>
               </div>
-
             </div>
 
             <div className="form-group">
@@ -190,7 +186,9 @@ export const Registrar = () => {
                 required
                 className={fieldErrors.emailEmpresa ? 'input-error' : ''}
               />
-              {fieldErrors.emailEmpresa && <span className="field-error">{fieldErrors.emailEmpresa}</span>}
+              {fieldErrors.emailEmpresa && (
+                <span className="field-error">{fieldErrors.emailEmpresa}</span>
+              )}
             </div>
 
             <div className="form-group">
@@ -235,7 +233,9 @@ export const Registrar = () => {
                 required
                 className={fieldErrors.usuarioNome ? 'input-error' : ''}
               />
-              {fieldErrors.usuarioNome && <span className="field-error">{fieldErrors.usuarioNome}</span>}
+              {fieldErrors.usuarioNome && (
+                <span className="field-error">{fieldErrors.usuarioNome}</span>
+              )}
             </div>
 
             <div className="form-group">
@@ -249,7 +249,9 @@ export const Registrar = () => {
                 required
                 className={fieldErrors.usuarioEmail ? 'input-error' : ''}
               />
-              {fieldErrors.usuarioEmail && <span className="field-error">{fieldErrors.usuarioEmail}</span>}
+              {fieldErrors.usuarioEmail && (
+                <span className="field-error">{fieldErrors.usuarioEmail}</span>
+              )}
             </div>
 
             <div className="form-row">
@@ -265,7 +267,9 @@ export const Registrar = () => {
                   minLength="6"
                   className={fieldErrors.usuarioSenha ? 'input-error' : ''}
                 />
-                {fieldErrors.usuarioSenha && <span className="field-error">{fieldErrors.usuarioSenha}</span>}
+                {fieldErrors.usuarioSenha && (
+                  <span className="field-error">{fieldErrors.usuarioSenha}</span>
+                )}
               </div>
 
               <div className="form-group">
@@ -279,7 +283,9 @@ export const Registrar = () => {
                   required
                   className={fieldErrors.confirmarSenha ? 'input-error' : ''}
                 />
-                {fieldErrors.confirmarSenha && <span className="field-error">{fieldErrors.confirmarSenha}</span>}
+                {fieldErrors.confirmarSenha && (
+                  <span className="field-error">{fieldErrors.confirmarSenha}</span>
+                )}
               </div>
             </div>
           </div>

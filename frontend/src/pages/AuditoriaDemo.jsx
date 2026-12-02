@@ -81,8 +81,8 @@ export const AuditoriaDemo = () => {
           Trilha de Auditoria
         </h1>
         <p className="auditoria-demo-subtitle">
-          Histórico de alterações e ações executadas pelos usuários dentro da
-          organização. (Página de demonstração com dados mockados)
+          Histórico de alterações e ações executadas pelos usuários dentro da organização. (Página
+          de demonstração com dados mockados)
         </p>
       </div>
 

@@ -14,9 +14,7 @@ export function DiffViewer({ oldValues, newValues }) {
   const newData = newValues || {};
 
   // Coleta todas as chaves únicas presentes em ambos os objetos
-  const allKeys = Array.from(
-    new Set([...Object.keys(oldData), ...Object.keys(newData)])
-  );
+  const allKeys = Array.from(new Set([...Object.keys(oldData), ...Object.keys(newData)]));
 
   if (allKeys.length === 0) {
     return <p className="diff-viewer-empty">Nenhum detalhe registrado.</p>;

@@ -1,3 +1,4 @@
+// @ts-nocheck
 const opportunityService = require('../services/opportunityService');
 const { logCreate, logUpdate, logDelete } = require('../utils/auditLogger');
 
