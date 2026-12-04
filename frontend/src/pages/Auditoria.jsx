@@ -53,11 +53,12 @@ export const Auditoria = () => {
         ...filtros,
       };
       // Remover filtros vazios
+      const cleanedParams = {};
       Object.keys(params).forEach((key) => {
-        if (!params[key]) delete params[key];
+        if (params[key]) cleanedParams[key] = params[key];
       });
 
-      const response = await auditoriaService.listar(params);
+      const response = await auditoriaService.listar(cleanedParams);
       setLogs(response.data.logs);
       setPagination(response.data.pagination);
     } catch (error) {

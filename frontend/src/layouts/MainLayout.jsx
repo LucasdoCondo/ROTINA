@@ -9,7 +9,6 @@ import {
   Users,
   Ticket,
   UserCheck,
-  ShoppingCart,
   Box,
   ShoppingBag,
   Crown,

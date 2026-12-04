@@ -16,10 +16,10 @@ import { assinaturaService } from '../services/api';
  * que é a verdadeira barreira de segurança.
  */
 export function SubscriptionGuard({ children, fallback }) {
-  const { user, isAuthenticated, loading: authLoading } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [subscriptionStatus, setSubscriptionStatus] = useState(null);
   const [checking, setChecking] = useState(true);
-  const [error, setError] = useState(null);
+  const [, setError] = useState(null);
 
   useEffect(() => {
     let cancelled = false;

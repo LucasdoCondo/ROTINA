@@ -79,8 +79,7 @@ export function BillingUpgrade() {
     ) {
       navigate('/', { replace: true });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [assinaturaAtual, polling]);
+  }, [assinaturaAtual, polling, navigate]);
 
   /**
    * Polling ao endpoint /api/webhooks/status.
@@ -416,17 +415,6 @@ function getBlockInfo(reason) {
   };
 
   return info[reason] || info.payment_required;
-}
-
-function getStatusLabel(status) {
-  const labels = {
-    ACTIVE: 'Ativo',
-    PAST_DUE: 'Vencido',
-    CANCELED: 'Cancelado',
-    INCOMPLETE: 'Incompleto',
-    TRIALING: 'Período de Teste',
-  };
-  return labels[status] || status;
 }
 
 function getBillingIcon(type) {
